@@ -5,7 +5,8 @@ workers_dev = false
 
 # Impor index.html, robots.txt, dan sitemap.xml sebagai teks di bundle Worker.
 rules = [
-  { type = "Text", globs = ["**/*.html", "**/*.txt", "**/*.xml"], fallthrough = true }
+  { type = "Text", globs = ["**/*.html", "**/*.txt", "**/*.xml"], fallthrough = true },
+  { type = "Data", globs = ["**/*.png"], fallthrough = true }
 ]
 
 # Route kustom fixdev.web.id tetap dikelola di dashboard Cloudflare

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Halaman tidak ditemukan — Fixdev Tools</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f3f1;
+        --panel: #fafbfa;
+        --ink: #131619;
+        --soft: #4a5157;
+        --accent: #e8490f;
+        --accent-ink: #ffffff;
+        --line: #131619;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0d0e;
+          --panel: #111416;
+          --ink: #e8eae6;
+          --soft: #a7aea9;
+          --accent: #ff5a1f;
+          --accent-ink: #14100d;
+          --line: #e8eae6;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+        place-items: center;
+        color: var(--ink);
+        background: var(--bg);
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        width: min(100%, 38rem);
+        padding: clamp(1.8rem, 6vw, 3.5rem);
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      .brand {
+        color: var(--ink);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .code {
+        margin: 2.6rem 0 0.6rem;
+        color: var(--accent);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+      }
+      h1 {
+        margin: 0;
+        font-family: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+        font-size: clamp(2.2rem, 7vw, 3.6rem);
+        line-height: 1.02;
+        text-transform: uppercase;
+      }
+      p {
+        max-width: 30rem;
+        margin: 1rem 0 1.8rem;
+        color: var(--soft);
+      }
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.85rem 1.1rem;
+        color: var(--accent-ink);
+        background: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href="/">Fixdev Tools</a>
+      <p class="code">404 / TIDAK DITEMUKAN</p>
+      <h1>Halaman ini tidak tersedia.</h1>
+      <p>Alamat yang Anda buka mungkin sudah berubah. Kembali ke beranda untuk melihat Kasir Fixdev dan Firmware Studio.</p>
+      <a class="button" href="/">Kembali ke beranda</a>
+    </main>
+  </body>
+</html>

@@ -7,7 +7,9 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 - `index.html` — halaman beranda Fixdev Tools (Kasir Fixdev & Firmware Studio), termasuk CSS/JS inline, FAQ, dan structured data JSON-LD.
 - `robots.txt` — aturan crawler + tautan sitemap.
 - `sitemap.xml` — sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
-- `worker.js` — Worker yang menyajikan ketiga file di atas sebagai modul teks.
+- `og-image.png` — gambar berbagi 1200×630.
+- `404.html` — halaman 404 untuk URL yang tidak dikenal.
+- `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data.
 - `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 
 ## Rute
@@ -17,6 +19,8 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 | `/` | Halaman beranda Fixdev Tools (Kasir Fixdev & Firmware Studio) |
 | `/robots.txt` | Aturan crawler + tautan sitemap |
 | `/sitemap.xml` | Sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id` |
+| `/og-image.png` | Gambar berbagi 1200×630 untuk Open Graph/Twitter |
+| lainnya | Halaman 404 dengan status HTTP 404 |
 
 Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages → `fixdev-tools` → Domains & Routes).
 
