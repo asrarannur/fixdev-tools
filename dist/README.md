@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "fixdev-tools" generated at 2026-12-27T23:41:29.411Z.

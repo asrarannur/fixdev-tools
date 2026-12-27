@@ -3,6 +3,11 @@ main = "worker.js"
 compatibility_date = "2026-12-02"
 workers_dev = false
 
+# Impor index.html, robots.txt, dan sitemap.xml sebagai teks di bundle Worker.
+rules = [
+  { type = "Text", globs = ["**/*.html", "**/*.txt", "**/*.xml"], fallthrough = true }
+]
+
 # Route kustom fixdev.web.id tetap dikelola di dashboard Cloudflare
 # (Workers & Pages -> fixdev-tools -> Domains & Routes) agar tidak bentrok.
 # workers_dev = false mencegah Wrangler mengubah subdomain workers.dev

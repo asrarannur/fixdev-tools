@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": ["../worker.js"],
+  "sourceRoot": "dist",
+  "sourcesContent": ["import LANDING_HTML from \"./index.html\";\nimport ROBOTS from \"./robots.txt\";\nimport SITEMAP from \"./sitemap.xml\";\n\nexport default {\n  async fetch(request) {\n    const url = new URL(request.url);\n\n    if (url.pathname === \"/robots.txt\") {\n      return new Response(ROBOTS, {\n        headers: { \"content-type\": \"text/plain;charset=utf-8\" },\n      });\n    }\n\n    if (url.pathname === \"/sitemap.xml\") {\n      return new Response(SITEMAP, {\n        headers: { \"content-type\": \"application/xml;charset=utf-8\" },\n      });\n    }\n\n    return new Response(LANDING_HTML, {\n      headers: {\n        \"content-type\": \"text/html;charset=utf-8\",\n        \"cache-control\": \"no-cache\",\n      },\n    });\n  },\n};\n"],
+  "mappings": ";AAAA,OAAO,kBAAkB;AACzB,OAAO,YAAY;AACnB,OAAO,aAAa;AAEpB,IAAO,iBAAQ;AAAA,EACb,MAAM,MAAM,SAAS;AACnB,UAAM,MAAM,IAAI,IAAI,QAAQ,GAAG;AAE/B,QAAI,IAAI,aAAa,eAAe;AAClC,aAAO,IAAI,SAAS,QAAQ;AAAA,QAC1B,SAAS,EAAE,gBAAgB,2BAA2B;AAAA,MACxD,CAAC;AAAA,IACH;AAEA,QAAI,IAAI,aAAa,gBAAgB;AACnC,aAAO,IAAI,SAAS,SAAS;AAAA,QAC3B,SAAS,EAAE,gBAAgB,gCAAgC;AAAA,MAC7D,CAAC;AAAA,IACH;AAEA,WAAO,IAAI,SAAS,cAAc;AAAA,MAChC,SAAS;AAAA,QACP,gBAAgB;AAAA,QAChB,iBAAiB;AAAA,MACnB;AAAA,IACF,CAAC;AAAA,EACH;AACF;",
+  "names": []
+}

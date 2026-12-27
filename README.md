@@ -4,8 +4,11 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 
 ## Isi
 
-- `worker.js` — seluruh Worker: beranda (`/`), `robots.txt`, dan `sitemap.xml`.
-- `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`).
+- `index.html` — halaman beranda Fixdev Tools (Kasir Fixdev & Firmware Studio), termasuk CSS/JS inline, FAQ, dan structured data JSON-LD.
+- `robots.txt` — aturan crawler + tautan sitemap.
+- `sitemap.xml` — sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
+- `worker.js` — Worker yang menyajikan ketiga file di atas sebagai modul teks.
+- `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 
 ## Rute
 
@@ -16,6 +19,12 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 | `/sitemap.xml` | Sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id` |
 
 Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages → `fixdev-tools` → Domains & Routes).
+
+## SEO & aksesibilitas
+
+- Title, meta description, canonical, Open Graph/Twitter, dan `theme-color` terang/gelap.
+- JSON-LD: `WebSite`, `Organization`, `ItemList` (Kasir Fixdev & Firmware Studio sebagai `SoftwareApplication`), dan `FAQPage` yang sesuai dengan FAQ terlihat di halaman.
+- Skip-link “Lewati ke konten utama”, `aria-live` pada status tool & tombol salin, dukungan `prefers-reduced-motion`, dan tema terang/gelap.
 
 ## Deploy
 
@@ -38,4 +47,4 @@ Perlu login Cloudflare (`npx wrangler login`) atau `CLOUDFLARE_API_TOKEN` dengan
 
 ## Catatan
 
-Kode diimpor dari Cloudflare Quick Edit versi `d9772086` (2 Desember 2026) tanpa perubahan perilaku.
+Kode diimpor dari Cloudflare Quick Edit versi `d9772086` (2 Desember 2026). Struktur dipecah menjadi `index.html`, `robots.txt`, `sitemap.xml`, dan `worker.js`, lalu ditambah perbaikan SEO/aksesibilitas.
