@@ -1,0 +1,6 @@
+name = "fixdev-tools"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+# Route kustom fixdev.web.id tetap dikelola di dashboard Cloudflare
+# (Workers & Pages -> fixdev-tools -> Domains & Routes) agar tidak bentrok.
