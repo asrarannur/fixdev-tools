@@ -19,9 +19,14 @@ Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages �
 
 ## Deploy
 
-### Otomatis dari GitHub (Workers Builds)
+### Otomatis dari GitHub (GitHub Actions)
 
-Hubungkan repo ini di dashboard Cloudflare: Worker `fixdev-tools` → Settings → Builds & deployments → Connect to Git, pilih repo `asrarannur/fixdev-tools` dan branch `main`. Setiap push ke `main` akan membangun dan menerbitkan Worker.
+Workflow `.github/workflows/deploy.yml` menjalankan `wrangler deploy` ke Worker `fixdev-tools` setiap push ke `main`. Secret yang dibutuhkan di repo:
+
+- `CLOUDFLARE_API_TOKEN` — token scoped untuk Worker `fixdev-tools` (Individual Workers Editor + Workers Routes Write)
+- `CLOUDFLARE_ACCOUNT_ID` — `9779644ba4a9dd9048170eac793215c2`
+
+Deploy juga bisa dipicu manual dari tab Actions → **Deploy Worker** → Run workflow.
 
 ### Manual
 
