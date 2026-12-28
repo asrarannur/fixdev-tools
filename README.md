@@ -11,7 +11,7 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 - `404.html` — halaman 404 untuk URL yang tidak dikenal.
 - `manifest.webmanifest` + `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — dukungan pemasangan web app.
 - `fonts/` — font IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono (woff2 + lisensi OFL).
-- `vendor/` — GSAP 3.12.5 + ScrollTrigger (self-hosted, tidak lagi dari CDN).
+- `vendor/` — GSAP 3.12.5 + ScrollTrigger (self-hosted, disimpan sebagai `.js.txt` agar diimpor sebagai teks oleh Wrangler lalu disajikan sebagai JavaScript).
 - `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data, dengan header keamanan (CSP, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`).
 - `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 

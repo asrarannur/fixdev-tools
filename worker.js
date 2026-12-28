@@ -12,8 +12,8 @@ import FONT_SANS_CONDENSED_700 from "./fonts/ibm-plex-sans-condensed-700-latin.w
 import FONT_MONO_400 from "./fonts/ibm-plex-mono-400-latin.woff2";
 import FONT_MONO_500 from "./fonts/ibm-plex-mono-500-latin.woff2";
 import FONT_MONO_600 from "./fonts/ibm-plex-mono-600-latin.woff2";
-import GSAP from "./vendor/gsap.min.js";
-import SCROLL_TRIGGER from "./vendor/ScrollTrigger.min.js";
+import GSAP from "./vendor/gsap.min.js.txt";
+import SCROLL_TRIGGER from "./vendor/ScrollTrigger.min.js.txt";
 
 const FONTS = {
   "/fonts/ibm-plex-sans-latin-var.woff2": FONT_SANS_VAR,
