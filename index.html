@@ -1004,7 +1004,7 @@
         </div>
 
         <!-- 01 · Kasir -->
-        <article class="tool" data-check-url="https://pos.fixdev.web.id">
+        <article class="tool" data-check-key="kasir">
           <div class="tool-visual">
             <p class="tool-idx">TOOL <span>/ 01</span></p>
             <svg viewBox="0 0 160 190" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1048,7 +1048,7 @@
         </article>
 
         <!-- 02 · Firmware Studio -->
-        <article class="tool" data-check-url="https://tools.fixdev.web.id">
+        <article class="tool" data-check-key="studio">
           <div class="tool-visual">
             <p class="tool-idx">TOOL <span>/ 02</span></p>
             <svg viewBox="0 0 170 170" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -1234,41 +1234,54 @@
     </script>
 
     <script>
-      // Status live per kartu: cek host tool dengan fetch no-cors + timeout,
-      // ulang otomatis tiap 60 detik. Hasilnya jujur dari pengecekan browser ini.
+      // Status live per kartu lewat proxy same-origin /api/status di Worker
+      // (fetch lintas-origin ke pos.fixdev.web.id diblokir header CORP browser).
+      // Ulang otomatis tiap 60 detik.
       (function () {
         var timeFmt = new Intl.DateTimeFormat('id-ID', {
           timeZone: 'Asia/Makassar', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
         });
+        var cards = document.querySelectorAll('[data-check-key]');
+        if (!cards.length) return;
         var TIMEOUT = 8000;
-        function check(card) {
-          var url = card.getAttribute('data-check-url');
+        function paint(card, ok) {
           var dot = card.querySelector('[data-status-dot]');
           var txt = card.querySelector('[data-status-text]');
           var when = card.querySelector('[data-checked-at]');
-          if (!url || !dot || !txt) return;
+          if (!dot || !txt) return;
+          dot.className = 'sdot ' + (ok ? 'dot-ok' : 'dot-bad');
+          txt.className = ok ? 'txt-ok' : 'txt-bad';
+          txt.textContent = ok ? 'Online' : 'Tidak terjangkau';
+          if (when) when.textContent = timeFmt.format(new Date()).replace(/\./g, ':') + ' WITA';
+        }
+        function checking(card) {
+          var dot = card.querySelector('[data-status-dot]');
+          var txt = card.querySelector('[data-status-text]');
+          if (!dot || !txt) return;
           dot.className = 'sdot dot-checking';
           txt.className = 'txt-checking';
           txt.textContent = 'Mengecek…';
-          var finished = false;
-          function finish(ok) {
-            if (finished) return;
-            finished = true;
-            dot.className = 'sdot ' + (ok ? 'dot-ok' : 'dot-bad');
-            txt.className = ok ? 'txt-ok' : 'txt-bad';
-            txt.textContent = ok ? 'Online' : 'Tidak terjangkau';
-            if (when) when.textContent = timeFmt.format(new Date()).replace(/\./g, ':') + ' WITA';
-          }
-          setTimeout(function () { finish(false); }, TIMEOUT);
-          try {
-            fetch(url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).then(
-              function () { finish(true); },
-              function () { finish(false); }
-            );
-          } catch (e) { finish(false); }
         }
-        var cards = document.querySelectorAll('[data-check-url]');
-        function checkAll() { cards.forEach(check); }
+        function checkAll() {
+          cards.forEach(checking);
+          var ctrl = new AbortController();
+          var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT);
+          fetch('/api/status', { cache: 'no-store', signal: ctrl.signal })
+            .then(function (res) {
+              if (!res.ok) throw new Error('status');
+              return res.json();
+            })
+            .then(function (data) {
+              cards.forEach(function (card) {
+                var item = data[card.getAttribute('data-check-key')];
+                paint(card, !!(item && item.ok));
+              });
+            })
+            .catch(function () {
+              cards.forEach(function (card) { paint(card, false); });
+            })
+            .then(function () { clearTimeout(timer); });
+        }
         checkAll();
         setInterval(checkAll, 60000);
       })();

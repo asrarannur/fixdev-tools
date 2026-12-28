@@ -34,7 +34,7 @@ const SECURITY_HEADERS = {
   "x-frame-options": "SAMEORIGIN",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "content-security-policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://pos.fixdev.web.id https://tools.fixdev.web.id; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
 };
 
 function respond(body, headers, status = 200) {
@@ -63,6 +63,31 @@ export default {
     if (url.pathname === "/manifest.webmanifest") {
       return respond(MANIFEST, {
         "content-type": "application/manifest+json;charset=utf-8",
+      });
+    }
+
+    if (url.pathname === "/api/status") {
+      const targets = {
+        kasir: "https://pos.fixdev.web.id/",
+        studio: "https://tools.fixdev.web.id/",
+      };
+      const results = {};
+      await Promise.all(
+        Object.entries(targets).map(async ([key, target]) => {
+          try {
+            const res = await fetch(target, {
+              method: "GET",
+              redirect: "follow",
+            });
+            results[key] = { ok: res.status < 500, status: res.status };
+          } catch {
+            results[key] = { ok: false, status: 0 };
+          }
+        })
+      );
+      return respond(JSON.stringify(results), {
+        "content-type": "application/json;charset=utf-8",
+        "cache-control": "no-store",
       });
     }
 

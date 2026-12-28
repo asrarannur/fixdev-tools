@@ -25,6 +25,7 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 | `/manifest.webmanifest` | Manifest web app (nama, tema, ikon) |
 | `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png` | Ikon perangkat |
 | `/fonts/*.woff2` | Font self-hosted IBM Plex (cache immutable) |
+| `/api/status` | Cek status `pos.fixdev.web.id` & `tools.fixdev.web.id` dari sisi Worker (JSON) |
 | lainnya | Halaman 404 dengan status HTTP 404 |
 
 Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages → `fixdev-tools` → Domains & Routes).
