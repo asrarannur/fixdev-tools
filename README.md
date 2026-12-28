@@ -9,6 +9,7 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 - `sitemap.xml` — sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
 - `og-image.png` — gambar berbagi 1200×630.
 - `404.html` — halaman 404 untuk URL yang tidak dikenal.
+- `fonts/` — font IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono (woff2 + lisensi OFL).
 - `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data.
 - `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 
@@ -20,13 +21,15 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 | `/robots.txt` | Aturan crawler + tautan sitemap |
 | `/sitemap.xml` | Sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id` |
 | `/og-image.png` | Gambar berbagi 1200×630 untuk Open Graph/Twitter |
+| `/fonts/*.woff2` | Font self-hosted IBM Plex (cache immutable) |
 | lainnya | Halaman 404 dengan status HTTP 404 |
 
 Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages → `fixdev-tools` → Domains & Routes).
 
 ## SEO & aksesibilitas
 
-- Title, meta description, canonical, Open Graph/Twitter, dan `theme-color` terang/gelap.
+- Title, meta description, canonical, Open Graph/Twitter (termasuk `og-image.png`), dan `theme-color` terang/gelap.
+- Font IBM Plex di-self-host (tanpa Google Fonts) dengan `font-display: swap` dan preload font utama.
 - JSON-LD: `WebSite`, `Organization`, `ItemList` (Kasir Fixdev & Firmware Studio sebagai `SoftwareApplication`), dan `FAQPage` yang sesuai dengan FAQ terlihat di halaman.
 - Skip-link “Lewati ke konten utama”, `aria-live` pada status tool & tombol salin, dukungan `prefers-reduced-motion`, dan tema terang/gelap.
 
