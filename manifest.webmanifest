@@ -1,0 +1,23 @@
+{
+  "name": "Fixdev Tools — Kasir & Tools BIOS",
+  "short_name": "Fixdev Tools",
+  "description": "Fixdev Tools: semua web tools buatan Fixdev dalam satu halaman — Kasir Fixdev (POS) dan Firmware Studio (Tools BIOS).",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0d0e",
+  "theme_color": "#e8490f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

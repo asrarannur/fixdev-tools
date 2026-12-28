@@ -9,8 +9,9 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 - `sitemap.xml` — sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
 - `og-image.png` — gambar berbagi 1200×630.
 - `404.html` — halaman 404 untuk URL yang tidak dikenal.
+- `manifest.webmanifest` + `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — dukungan pemasangan web app.
 - `fonts/` — font IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono (woff2 + lisensi OFL).
-- `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data.
+- `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data, dengan header keamanan (CSP, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`).
 - `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 
 ## Rute
@@ -21,6 +22,8 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 | `/robots.txt` | Aturan crawler + tautan sitemap |
 | `/sitemap.xml` | Sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id` |
 | `/og-image.png` | Gambar berbagi 1200×630 untuk Open Graph/Twitter |
+| `/manifest.webmanifest` | Manifest web app (nama, tema, ikon) |
+| `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png` | Ikon perangkat |
 | `/fonts/*.woff2` | Font self-hosted IBM Plex (cache immutable) |
 | lainnya | Halaman 404 dengan status HTTP 404 |
 
