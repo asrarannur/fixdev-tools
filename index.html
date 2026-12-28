@@ -61,6 +61,7 @@
         "name": "Fixdev Tools",
         "url": "https://fixdev.web.id/",
         "description": "Pengembang web tools Fixdev: Kasir Fixdev (POS) dan Firmware Studio (Tools BIOS).",
+        "logo": "https://fixdev.web.id/icon-512.png",
         "founder": {
           "@type": "Person",
           "name": "Asrar Annur",
@@ -964,7 +965,7 @@
         <span id="dateline">—</span>
         <span class="strip-actions">
           <span><span id="clock">--:--:--</span> WITA</span>
-          <button class="strip-btn" id="palette-open" type="button">Cari <span class="kbd-chip">Ctrl+K</span></button>
+          <button class="strip-btn" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="palette" aria-expanded="false">Cari <span class="kbd-chip">Ctrl+K</span></button>
           <button class="strip-btn" id="theme-toggle" type="button" aria-label="Ganti ke mode gelap"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Gelap</span></button>
         </span>
       </div>
@@ -1412,6 +1413,7 @@
           if (!palette.hidden) return;
           lastFocus = document.activeElement;
           palette.hidden = false;
+          openBtn.setAttribute('aria-expanded', 'true');
           document.body.style.overflow = 'hidden';
           input.value = '';
           applyFilter();
@@ -1420,6 +1422,7 @@
         function closePalette() {
           if (palette.hidden) return;
           palette.hidden = true;
+          openBtn.setAttribute('aria-expanded', 'false');
           document.body.style.overflow = '';
           if (lastFocus && lastFocus.focus) lastFocus.focus();
         }
@@ -1436,6 +1439,8 @@
           } else if (e.key === 'Enter') {
             e.preventDefault();
             if (filtered[active]) openTool(filtered[active]);
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
           } else if (e.key === 'Escape') {
             e.preventDefault();
             closePalette();
