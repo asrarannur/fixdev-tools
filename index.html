@@ -214,7 +214,8 @@
         --line: #ccd0cb;
         --line-strong: #131619;
         --accent: #e8490f;
-        --accent-ink: #ffffff;
+        --accent-text: #b8370a;
+        --accent-ink: #14100d;
         --grid-line: rgba(19, 22, 25, 0.055);
         --chip-bg: #131619;
         --chip-ink: #f2f3f1;
@@ -233,6 +234,7 @@
           --line: #262b2c;
           --line-strong: #e8eae6;
           --accent: #ff5a1f;
+          --accent-text: #ff7a45;
           --accent-ink: #14100d;
           --grid-line: rgba(232, 234, 230, 0.05);
           --chip-bg: #e8eae6;
@@ -254,7 +256,8 @@
         --line: #ccd0cb;
         --line-strong: #131619;
         --accent: #e8490f;
-        --accent-ink: #ffffff;
+        --accent-text: #b8370a;
+        --accent-ink: #14100d;
         --grid-line: rgba(19, 22, 25, 0.055);
         --chip-bg: #131619;
         --chip-ink: #f2f3f1;
@@ -273,6 +276,7 @@
         --line: #262b2c;
         --line-strong: #e8eae6;
         --accent: #ff5a1f;
+        --accent-text: #ff7a45;
         --accent-ink: #14100d;
         --grid-line: rgba(232, 234, 230, 0.05);
         --chip-bg: #e8eae6;
@@ -880,6 +884,81 @@
         .btn-open::before { transition: none; }
       }
 
+      /* kendala */
+      .kendala { padding: clamp(20px, 4vw, 36px) 0 4px; }
+      .kendala-head {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        margin-bottom: 18px;
+      }
+      .kendala-head b { color: var(--ink); }
+      .kendala-title {
+        font-family: "IBM Plex Sans Condensed", sans-serif;
+        font-weight: 700;
+        font-size: clamp(26px, 3.4vw, 38px);
+        line-height: 1.05;
+        margin: 0 0 18px;
+        text-transform: uppercase;
+      }
+      .kendala-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .kendala-card {
+        display: flex;
+        flex-direction: column;
+        padding: 22px 24px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+      }
+      .kendala-num {
+        color: var(--accent-text);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .kendala-card h3 {
+        margin: 10px 0 8px;
+        font-family: "IBM Plex Sans Condensed", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+      .kendala-card p {
+        max-width: 46ch;
+        margin: 0 0 16px;
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      .kendala-card a {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        padding-bottom: 2px;
+        color: var(--ink);
+        border-bottom: 1px solid var(--accent);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .kendala-card a:hover { color: var(--accent-text); }
+      @media (max-width: 720px) {
+        .kendala-grid { grid-template-columns: 1fr; }
+        .kendala-card { padding: 18px; }
+        .kendala-card h3 { font-size: 20px; }
+      }
+
       /* skip link + FAQ */
       .skip-link {
         position: fixed;
@@ -1098,6 +1177,36 @@
             </div>
           </div>
         </article>
+      </section>
+
+      <!-- kendala -->
+      <section class="kendala" aria-labelledby="kendala-title">
+        <div class="kendala-head"><b>Kendala</b> · Yang sering dihadapi</div>
+        <h2 class="kendala-title" id="kendala-title">Kendala yang dibantu Fixdev Tools</h2>
+        <div class="kendala-grid">
+          <article class="kendala-card">
+            <span class="kendala-num">01</span>
+            <h3>Jualan harian belum tercatat rapi</h3>
+            <p>Buat catat jualan harian di konter dan toko, buka Kasir Fixdev langsung dari browser.</p>
+            <a href="https://pos.fixdev.web.id" target="_blank" rel="noopener">Buka Kasir <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="kendala-card">
+            <span class="kendala-num">02</span>
+            <h3>Oprek BIOS butuh software tambahan</h3>
+            <p>Firmware Studio membantu mengolah file BIOS dan firmware laptop untuk kebutuhan servis, langsung dari browser tanpa software tambahan.</p>
+            <a href="https://tools.fixdev.web.id" target="_blank" rel="noopener">Buka Studio <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="kendala-card">
+            <span class="kendala-num">03</span>
+            <h3>Masih harus install aplikasi</h3>
+            <p>Kasir Fixdev dan Firmware Studio jalan di browser lewat HTTPS. Tinggal buka pos.fixdev.web.id atau tools.fixdev.web.id.</p>
+          </article>
+          <article class="kendala-card">
+            <span class="kendala-num">04</span>
+            <h3>Cari tool-nya lama</h3>
+            <p>Tekan Ctrl+K untuk mencari, atau 1 untuk Kasir dan 2 untuk Firmware Studio langsung dari halaman ini.</p>
+          </article>
+        </div>
       </section>
 
       <!-- FAQ -->
