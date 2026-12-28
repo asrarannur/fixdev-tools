@@ -11,6 +11,7 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 - `404.html` — halaman 404 untuk URL yang tidak dikenal.
 - `manifest.webmanifest` + `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — dukungan pemasangan web app.
 - `fonts/` — font IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono (woff2 + lisensi OFL).
+- `vendor/` — GSAP 3.12.5 + ScrollTrigger (self-hosted, tidak lagi dari CDN).
 - `worker.js` — Worker yang menyajikan file-file di atas sebagai modul teks/data, dengan header keamanan (CSP, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`).
 - `wrangler.toml` — konfigurasi Worker (`name = "fixdev-tools"`, `main = "worker.js"`, aturan modul `Text` untuk `.html`, `.txt`, `.xml`).
 
@@ -33,7 +34,7 @@ Route kustom `fixdev.web.id` dikelola di dashboard Cloudflare (Workers & Pages �
 ## SEO & aksesibilitas
 
 - Title, meta description, canonical, Open Graph/Twitter (termasuk `og-image.png`), dan `theme-color` terang/gelap.
-- Font IBM Plex di-self-host (tanpa Google Fonts) dengan `font-display: swap` dan preload font utama.
+- Font IBM Plex dan GSAP/ScrollTrigger di-self-host (tanpa CDN eksternal) dengan `font-display: swap` dan preload font utama.
 - JSON-LD: `WebSite`, `Organization`, `ItemList` (Kasir Fixdev & Firmware Studio sebagai `SoftwareApplication`), dan `FAQPage` yang sesuai dengan FAQ terlihat di halaman.
 - Skip-link “Lewati ke konten utama”, `aria-live` pada status tool & tombol salin, dukungan `prefers-reduced-motion`, dan tema terang/gelap.
 

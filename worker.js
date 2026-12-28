@@ -12,6 +12,8 @@ import FONT_SANS_CONDENSED_700 from "./fonts/ibm-plex-sans-condensed-700-latin.w
 import FONT_MONO_400 from "./fonts/ibm-plex-mono-400-latin.woff2";
 import FONT_MONO_500 from "./fonts/ibm-plex-mono-500-latin.woff2";
 import FONT_MONO_600 from "./fonts/ibm-plex-mono-600-latin.woff2";
+import GSAP from "./vendor/gsap.min.js";
+import SCROLL_TRIGGER from "./vendor/ScrollTrigger.min.js";
 
 const FONTS = {
   "/fonts/ibm-plex-sans-latin-var.woff2": FONT_SANS_VAR,
@@ -28,13 +30,18 @@ const IMAGES = {
   "/apple-touch-icon.png": APPLE_TOUCH_ICON,
 };
 
+const SCRIPTS = {
+  "/vendor/gsap.min.js": GSAP,
+  "/vendor/ScrollTrigger.min.js": SCROLL_TRIGGER,
+};
+
 const SECURITY_HEADERS = {
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "SAMEORIGIN",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "content-security-policy":
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
 };
 
 function respond(body, headers, status = 200) {
@@ -101,6 +108,13 @@ export default {
     if (FONTS[url.pathname]) {
       return respond(FONTS[url.pathname], {
         "content-type": "font/woff2",
+        "cache-control": "public, max-age=31536000, immutable",
+      });
+    }
+
+    if (SCRIPTS[url.pathname]) {
+      return respond(SCRIPTS[url.pathname], {
+        "content-type": "application/javascript;charset=utf-8",
         "cache-control": "public, max-age=31536000, immutable",
       });
     }

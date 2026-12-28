@@ -5,7 +5,7 @@ workers_dev = false
 
 # Impor index.html, robots.txt, dan sitemap.xml sebagai teks di bundle Worker.
 rules = [
-  { type = "Text", globs = ["**/*.html", "**/*.txt", "**/*.xml", "**/*.webmanifest"], fallthrough = true },
+  { type = "Text", globs = ["**/*.html", "**/*.txt", "**/*.xml", "**/*.webmanifest", "vendor/*.js"], fallthrough = true },
   { type = "Data", globs = ["**/*.png", "**/*.woff2"], fallthrough = true }
 ]
 
