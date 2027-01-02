@@ -6,7 +6,7 @@ Source beranda **Fixdev Tools** di [fixdev.web.id](https://fixdev.web.id/) yang 
 
 - `index.html` — halaman beranda Fixdev Tools (Kasir Fixdev & Firmware Studio), termasuk CSS/JS inline, FAQ, dan structured data JSON-LD.
 - `robots.txt` — aturan crawler + tautan sitemap.
-- `sitemap.xml` — sitemap: `fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
+- `sitemap.xml` — sitemap: `fixdev.web.id`, `kasir.fixdev.web.id`, `pos.fixdev.web.id`, `tools.fixdev.web.id`.
 - `og-image.png` — gambar berbagi 1200×630.
 - `404.html` — halaman 404 untuk URL yang tidak dikenal.
 - `manifest.webmanifest` + `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — dukungan pemasangan web app.
